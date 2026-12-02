@@ -3871,6 +3871,8 @@
             grid.querySelectorAll('article').forEach(art => {
                 if (art.dataset.enh) return;
                 art.dataset.enh = '1';
+                // Postacie spoza Koterii pokazują tylko pasek zagrożenia – zostają zawsze rozwinięte
+                if (!art.className.includes('ring-purple')) return;
                 const divs = [...art.children].filter(el => el.tagName === 'DIV' && !el.classList.contains('card-mover'));
                 const main = divs[0], footer = divs[1];
                 if (!main) return;
